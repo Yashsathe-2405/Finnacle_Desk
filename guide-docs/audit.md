@@ -41,6 +41,6 @@
 **Decision:** Waiting for student to run the done checks on the module page, then approve Finish.
 
 ## Finish (Deploy), 2026-12-05T11:17:19Z
-**Student said:** "approved"
-**Done:** Wrote this Finish entry. Updated guide-state to Finish. Running key check on staged files next.
-**Decision:** Proceeding to key check and commit on student's instruction.
+**Student said:** "approved" then "continue with the execution" then "A: module 2: RAG over the handbook"
+**Done:** Wrote Finish entry. Key check printed nothing (no keys in staged files). Committed as `module 2: RAG over the handbook` — commit `ad0d456`, 8 files, 326 insertions.
+**Decision:** Module 2 complete.
