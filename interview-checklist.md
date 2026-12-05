@@ -35,11 +35,29 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
-2.
+1.Frontend (React): Provides the chat interface where employees interact with the system.
+Backend (FastAPI): Handles API requests, manages business logic and connects the frontend with the AI services.
+Knowledge Base (ChromaDB): Stores Finance handbook information as vector embeddings and retrieves relevant information using similarity search.
+AI Model (Gemini): Generates responses based on the user's question and the retrieved handbook context.
+
+2.Grounded Responses: The system retrieves relevant information from the Finance handbook using ChromaDB and provides that context to Gemini.
+Source Verification: I check whether the generated answer matches the retrieved handbook information instead of blindly trusting the AI.
+Testing and Monitoring: I test different questions, verify the responses and use LangSmith tracing to monitor AI calls and debug incorrect outputs.
+
 3.
-4.
+
+4. Automatic Retry: The system retries failed API requests using Tenacity with a delay between attempts.
+Rate Limit Handling: If the API quota or rate limit is exceeded, the system handles the error instead of repeatedly calling the API.
+Graceful Error Handling: If the API still fails, the application logs the error and provides a user-friendly response without crashing.
+
+
 5.
+
 6.
-7.
+
+7.The cost and response time depend mainly on Gemini API usage and the amount of context sent with each request.
+Cost: Gemini API pricing is based on input and output tokens. The cost increases with longer prompts and responses. I would calculate the exact per-query cost using token usage and the applicable model pricing.
+Speed: Response time depends on API latency, prompt size, handbook retrieval and network conditions.
+Optimization: I use ChromaDB to retrieve only relevant handbook passages instead of sending the entire document, which helps reduce token usage and unnecessary processing.
+
 8.
