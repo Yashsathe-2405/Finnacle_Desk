@@ -40,9 +40,7 @@ Backend (FastAPI): Handles API requests, manages business logic and connects the
 Knowledge Base (ChromaDB): Stores Finance handbook information as vector embeddings and retrieves relevant information using similarity search.
 AI Model (Gemini): Generates responses based on the user's question and the retrieved handbook context.
 
-2.Grounded Responses: The system retrieves relevant information from the Finance handbook using ChromaDB and provides that context to Gemini.
-Source Verification: I check whether the generated answer matches the retrieved handbook information instead of blindly trusting the AI.
-Testing and Monitoring: I test different questions, verify the responses and use LangSmith tracing to monitor AI calls and debug incorrect outputs.
+2.
 
 3.
 
@@ -51,13 +49,12 @@ Rate Limit Handling: If the API quota or rate limit is exceeded, the system hand
 Graceful Error Handling: If the API still fails, the application logs the error and provides a user-friendly response without crashing.
 
 
-5.
+5. The model gets the employee's question and the relevant expense claim details from our sample CSV file.
+The employee ID comes from the system, not from the chat message. This way, users cannot simply mention someone else's ID to see their expense details.
+We are using dummy data for this module, so no real employee information is exposed. I think this is the right approach because expense claims are private and each employee should only see their own records.
 
 6.
 
-7.The cost and response time depend mainly on Gemini API usage and the amount of context sent with each request.
-Cost: Gemini API pricing is based on input and output tokens. The cost increases with longer prompts and responses. I would calculate the exact per-query cost using token usage and the applicable model pricing.
-Speed: Response time depends on API latency, prompt size, handbook retrieval and network conditions.
-Optimization: I use ChromaDB to retrieve only relevant handbook passages instead of sending the entire document, which helps reduce token usage and unnecessary processing.
+7.
 
 8.
