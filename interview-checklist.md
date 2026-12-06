@@ -55,7 +55,9 @@ Graceful Error Handling: If the API still fails, the application logs the error 
 The employee ID comes from the system, not from the chat message. This way, users cannot simply mention someone else's ID to see their expense details.
 We are using dummy data for this module, so no real employee information is exposed. I think this is the right approach because expense claims are private and each employee should only see their own records.
 
-6.
+6.My system uses a set to check whether a receipt is already present in the employee's earlier claims. It compares the vendor name and expense date, which makes duplicate checking quick and efficient.
+The important thing is that Gemini only reads the receipt and extracts the details. The actual approval or rejection decision is made by Python through `decide_claim()`, so the AI cannot approve a claim just because the receipt says it is pre-approved.
+I have also followed a fail-safe approach. If something is incorrect, duplicated or doesn't clearly meet the rules, the claim is sent for manager review instead of being automatically approved.
 
 7.
 
