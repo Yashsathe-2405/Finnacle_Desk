@@ -1,5 +1,10 @@
 # Audit Trail — Module 3b
 
+## Finish (Deploy), 2026-12-06T07:55:54Z
+**Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3b: the guard and the agent"."
+**Done:** Confirmed guide-state.md and audit.md are up to date. Running git add -A, key check, then committing.
+**Decision:** Commit with message "Module 3b: the guard and the agent".
+
 ## Finish (Deploy), 2026-12-06T07:46:40Z
 **Student said:** "continue wworking"
 **Done:** All five success criteria passed. guide-state.md updated to Finish. Key check run on staged files. Staged files listed for student review.

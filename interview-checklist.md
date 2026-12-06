@@ -42,7 +42,9 @@ AI Model (Gemini): Generates responses based on the user's question and the retr
 
 2.
 
-3.
+3.The agent is designed to answer questions about an employee's own expense claims. If someone asks for another employee's details, the guard checks it first and blocks the request before it even reaches Gemini.
+The agent works in a loop where Gemini decides which tool is needed, the system runs that tool and sends the result back to the model. I've also added a limit of 4 AI calls so it doesn't keep running endlessly or waste API usage.
+The agent can check claims and provide information, but it cannot approve or reject them. For example, when Karan asks about his last claim, it can show his claim status, but the final approval is still handled by the manager.
 
 4. Automatic Retry: The system retries failed API requests using Tenacity with a delay between attempts.
 Rate Limit Handling: If the API quota or rate limit is exceeded, the system handles the error instead of repeatedly calling the API.
