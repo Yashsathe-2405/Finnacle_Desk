@@ -40,11 +40,16 @@ Backend (FastAPI): Handles API requests, manages business logic and connects the
 Knowledge Base (ChromaDB): Stores Finance handbook information as vector embeddings and retrieves relevant information using similarity search.
 AI Model (Gemini): Generates responses based on the user's question and the retrieved handbook context.
 
-2.
+
+2.I check whether the AI's answer is supported by the actual handbook rule. The answer should quote the correct rule ID instead of making up its own rule.
+We also have code that removes or rejects made-up rule IDs, so the AI cannot simply give an incorrect rule reference.
+We run evals to check whether the AI gives correct answers in different situations. In Module 6, GitHub runs these checks on every push, helping us catch mistakes before they go unnoticed.
+
 
 3.The agent is designed to answer questions about an employee's own expense claims. If someone asks for another employee's details, the guard checks it first and blocks the request before it even reaches Gemini.
 The agent works in a loop where Gemini decides which tool is needed, the system runs that tool and sends the result back to the model. I've also added a limit of 4 AI calls so it doesn't keep running endlessly or waste API usage.
 The agent can check claims and provide information, but it cannot approve or reject them. For example, when Karan asks about his last claim, it can show his claim status, but the final approval is still handled by the manager.
+
 
 4. Automatic Retry: The system retries failed API requests using Tenacity with a delay between attempts.
 Rate Limit Handling: If the API quota or rate limit is exceeded, the system handles the error instead of repeatedly calling the API.
@@ -55,10 +60,18 @@ Graceful Error Handling: If the API still fails, the application logs the error 
 The employee ID comes from the system, not from the chat message. This way, users cannot simply mention someone else's ID to see their expense details.
 We are using dummy data for this module, so no real employee information is exposed. I think this is the right approach because expense claims are private and each employee should only see their own records.
 
+
 6.My system uses a set to check whether a receipt is already present in the employee's earlier claims. It compares the vendor name and expense date, which makes duplicate checking quick and efficient.
 The important thing is that Gemini only reads the receipt and extracts the details. The actual approval or rejection decision is made by Python through `decide_claim()`, so the AI cannot approve a claim just because the receipt says it is pre-approved.
 I have also followed a fail-safe approach. If something is incorrect, duplicated or doesn't clearly meet the rules, the claim is sent for manager review instead of being automatically approved.
 
-7.
 
-8.
+7.he cost of one answer depends on the number of tokens used and how many times the AI model is called. We can check the actual cost in LangSmith.
+The response time depends on the AI calls. For example, in Module 3b, the agent may need two or three AI calls to understand the question, use a tool and prepare the final answer.
+We track the cost and response time in the eval report. This helps us understand how expensive and how slow each answer is.
+
+
+8.I built FinnacleDesk, an AI-powered help desk for the Finance team. It helps employees ask questions about company policies, check their expense claims and submit receipts through a chat interface.
+I worked on it module by module, starting with the basic help desk and gradually adding features like handbook search, MCP tools, an AI agent, receipt processing and claim decisions. I used Gemini for AI tasks and Python for the actual business rules.
+I used Kiro to understand requirements, plan and implement each feature. After completing each module, I ran tests, checked the results, fixed issues and pushed the changes to GitHub. In the final module, I also added evals and GitHub Actions to check that the AI was giving reliable answers after every push.
+Overall, I learned how to build, test and improve an AI application step by step, rather than just connecting an AI model to a chatbot.
